@@ -7,7 +7,7 @@ import pendulum
 @dag(
     dag_id="daily_reports",
     start_date=datetime(2026, 1, 1),
-    schedule=None,
+    schedule="@daily",
     catchup=False,
     tags=["daily_reports"],
 )
