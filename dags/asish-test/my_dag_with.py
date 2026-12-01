@@ -1,5 +1,8 @@
 from airflow.sdk import dag, task, DAG
 from pendulum import datetime
+from airflow.operators.python import PythonOperator
+from airflow.prooviders.standard.operators.python import PythonOperator
+
 
 with DAG(
     dag_id="my_dag_with",
@@ -10,7 +13,15 @@ with DAG(
     max_consecutive_failed_dag_runs=1,
 ) as dag:
     @task
-    def hello():
-        print("Hello from my_dag_with")
+    def task_a():
+        print("Task A")
 
-    hello()
+    @task
+    def task_b():
+        print("Task B")
+
+    @task
+    def task_c():
+        print("Task C")
+
+    task_a() >> task_b() >> task_c()
