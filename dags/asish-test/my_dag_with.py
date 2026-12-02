@@ -24,4 +24,8 @@ with DAG(
     def task_c():
         print("Task C")
 
-    task_a() >> task_b() >> task_c()
+    @task
+    def task_d():
+        print("Task D")
+
+    task_a() >> task_b() >> task_c() >> task_d()
