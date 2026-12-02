@@ -1,8 +1,8 @@
 from airflow.sdk import DAG, Context, task
 
 with DAG(
-    dag_id="xcom_dag",
-    tags=["xcom_dag"],
+    dag_id="better_way_xcom",
+    tags=["better_way_xcom"],
 ) as dag:
 
     @task
