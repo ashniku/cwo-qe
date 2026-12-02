@@ -1,7 +1,7 @@
 from airflow.sdk import dag, task, DAG
 from pendulum import datetime
 from airflow.operators.python import PythonOperator
-from airflow.prooviders.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 
 
 with DAG(
