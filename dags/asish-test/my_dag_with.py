@@ -28,4 +28,4 @@ with DAG(
     def task_d():
         print("Task D")
 
-    task_a() >> task_b() >> task_c() >> task_d()
+    task_a() >> task_b() >> [task_c() , task_d()]
