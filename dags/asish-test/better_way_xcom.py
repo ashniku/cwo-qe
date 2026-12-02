@@ -1,23 +1,22 @@
-from datetime import datetime
-from airflow.sdk import DAG, task
-from airflow.providers.amazon.aws.sensors.s3 import S3KeySensor
+from airflow.sdk import DAG, Context, task
 
 with DAG(
-    dag_id="sensor-s3",
-    schedule=None,
-    start_date=datetime(2026, 1, 1),
-    tags=["aws"],
+    dag_id="better_way_xcom",
+    tags=["better_way_xcom"],
 ) as dag:
 
-    wait_for_file = S3KeySensor(
-        task_id="wait_for_file",
-        aws_conn_id="aws_s3",
-        bucket_key="s3://airflow-asish/data_*",
-        wildcard_match=True,
-    )
+    @task
+    def task_a():
+        fruits = ["apple", "banana", "mango", "guava"]
+        return fruits
 
     @task
-    def process_file():
-        print("File detected in S3, proceeding with processing...")
+    def task_b(fruits: list):
+        print(f"Task B received: {fruits}")
+        for fruit in fruits:
+            print(f"Processing {fruit}")
+    
 
-    wait_for_file >> process_file()
+    fruits = task_a()
+    task_b(fruits)
+  
