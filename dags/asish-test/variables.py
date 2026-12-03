@@ -1,5 +1,5 @@
-from airflow.sdk import DAG , task , Variable
-from dags.cai_cwo import dag
+from datetime import datetime
+from airflow.sdk import DAG, task, Variable
 
 with DAG(
     dag_id="variables",
@@ -11,5 +11,5 @@ with DAG(
     @task
     def print_variables():
         print(Variable.get("api"))
-        
+
     print_variables()
